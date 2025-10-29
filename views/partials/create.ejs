@@ -1,0 +1,12 @@
+<dialog id="createDialog">
+  <button autofocus class="closeDialog">Close</button>
+  <p>Create new post.</p>
+  <form method="post" action="/create/new" class="modal-body">
+    <label>Title</label>
+    <input type="text" name="title" />
+    <label>Content</label>
+    <textarea name="content"></textarea>
+    <button type="submit">Create</button>
+  </form>
+</dialog>
+<button class="openDialog" data-target="createDialog">Open</button>
