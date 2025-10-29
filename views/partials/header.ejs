@@ -7,24 +7,26 @@
     <title>Blog</title>
   </head>
   <body>
-    <div class="header">
-      <button id="myBtn">Open Modal</button>
-      <div class="modalContainer">
-        <div id="myModal" class="modal">
-          <div class="modal-content">
-            <span class="close">&times;</span>
-            <p>Create new post.</p>
-            <form method="post" action="/create" class="modal-body">
-              <label for="title">title</label>
-              <input type="text" name="title" />
-              <label for="content">content</label>
-              <input type="textarea" name="content" />
-              <button type="submit">create</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div class="header"><%- include('create.ejs') %></div>
     <main></main>
+    <script>
+      document.addEventListener("click", (event) => {
+        const openBtn = event.target.closest(".openDialog");
+        const closeBtn = event.target.closest(".closeDialog");
+
+        if (openBtn) {
+          const dialogId = openBtn.dataset.target;
+          const dialog = document.getElementById(dialogId);
+          if (dialog) dialog.showModal();
+          console.log("event", event.target);
+          console.log("dialogId", dialogId);
+        }
+
+        if (closeBtn) {
+          const dialog = closeBtn.closest("dialog");
+          if (dialog) dialog.close();
+        }
+      });
+    </script>
   </body>
 </html>
