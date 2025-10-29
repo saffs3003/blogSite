@@ -1,0 +1,15 @@
+<dialog id="editDialog">
+  <button autofocus class="closeDialog">Close</button>
+  <p>edit post.</p>
+
+  <% if (locals.data) { %>
+  <form method="post" action="/edit/<%= data.id %>" class="modal-body">
+    <label>Title</label>
+    <input type="text" name="title" value="<%= data.title %>" />
+    <label>Content</label>
+    <textarea name="content"><%= data.body %></textarea>
+    <button type="submit">Save</button>
+  </form>
+  <% } %>
+</dialog>
+<button class="openDialog" data-target="editDialog">Edit</button>
