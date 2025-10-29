@@ -35,7 +35,7 @@ app.get("/", (req, res) => {
   });
 });
 
-app.post("/create", (req, res) => {
+app.post("/create/new", (req, res) => {
   if (req.body["content"] && req.body["title"]) {
     let blogUuid = blog.length + 1;
     console.log(
@@ -53,6 +53,32 @@ app.post("/create", (req, res) => {
     blog.push(data);
   }
 
+  res.redirect("/");
+});
+
+app.post("/delete/:id", (req, res) => {
+  const blogId = parseInt(req.params.id);
+  const blogIndex = blog.findIndex((b) => b.id === blogId);
+
+  if (blogIndex === -1) {
+    return res.status(404).send("Blog not found");
+  }
+
+  const deleted = blog.splice(blogIndex, 1);
+  console.log("Deleted:", deleted);
+  res.redirect("/");
+});
+
+app.post("/edit/:id", (req, res) => {
+  const blogId = parseInt(req.params.id);
+  const blogIndex = blog.findIndex((b) => b.id === blogId);
+
+  if (blogIndex === -1) {
+    return res.status(404).send("Blog not found");
+  }
+
+  blog[blogIndex].title = req.body.title;
+  blog[blogIndex].body = req.body.content;
   res.redirect("/");
 });
 
