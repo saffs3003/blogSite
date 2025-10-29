@@ -35,7 +35,7 @@ app.get("/", (req, res) => {
   });
 });
 
-app.post("/create", (req, res) => {
+app.post("/create/new", (req, res) => {
   if (req.body["content"] && req.body["title"]) {
     let blogUuid = blog.length + 1;
     console.log(
