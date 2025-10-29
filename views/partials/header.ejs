@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <title>Blog</title>
+  </head>
+  <body>
+    <div class="header">
+      <button id="myBtn">Open Modal</button>
+      <div class="modalContainer">
+        <div id="myModal" class="modal">
+          <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>Create new post.</p>
+            <form method="post" action="/create" class="modal-body">
+              <label for="title">title</label>
+              <input type="text" name="title" />
+              <label for="content">content</label>
+              <input type="textarea" name="content" />
+              <button type="submit">create</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <main></main>
+  </body>
+</html>
